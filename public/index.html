@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Rental Package Builder</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <h1>AI Rental Package Builder</h1>
+      <p>Suggesting complete camera, lens, lights, mic, and tripod rental kits for your shoot.</p>
+    </header>
+
+    <main>
+      <section class="form-card">
+        <label>Shoot type</label>
+        <input id="shootType" placeholder="Interview, documentary, social, music, film" />
+
+        <label>Budget ($)</label>
+        <input id="budget" type="number" min="100" placeholder="e.g. 1200" />
+
+        <label>Duration (days)</label>
+        <input id="duration" type="number" min="1" placeholder="e.g. 2" />
+
+        <label>Project goal</label>
+        <input id="goal" placeholder="e.g. corporate brand video" />
+
+        <div class="actions">
+          <button id="recommendBtn">Get Recommendation</button>
+          <button id="chatBtn">Ask AI</button>
+        </div>
+      </section>
+
+      <section class="result-card" id="resultCard">
+        <h2>Recommendation</h2>
+        <div id="responseArea">Fill in the form and click a button to build your kit.</div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
