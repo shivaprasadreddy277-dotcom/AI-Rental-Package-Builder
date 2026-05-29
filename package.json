@@ -1,7 +1,7 @@
 {
-  "name": "ai-rental-package-builder",
+  "name": "ai-rental-package-builder-india",
   "version": "1.0.0",
-  "description": "AI Rental Package Builder for camera, lens, lights, mic, and tripod recommendations.",
+  "description": "AI Rental Package Builder for India - Suggests complete camera rental kits (camera + lens + lights + mic + tripod) based on shoot type, budget (₹), and duration.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -20,9 +20,12 @@
     "rental",
     "recommendation",
     "camera",
+    "india",
     "frontend",
-    "backend"
+    "backend",
+    "rupees",
+    "INR"
   ],
-  "author": "Student Prototype",
+  "author": "Student Prototype - India",
   "license": "MIT"
 }

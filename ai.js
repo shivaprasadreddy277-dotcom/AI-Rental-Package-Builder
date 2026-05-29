@@ -5,14 +5,14 @@ const configuration = process.env.OPENAI_API_KEY
 const openai = configuration ? new OpenAIApi(configuration) : null;
 
 const buildMessagePrompt = ({ shootType, budget, duration, goal, recommendation }) => {
-  return `You are a rental package assistant. Propose a complete production kit for a ${shootType} shoot with a budget of $${budget} and a rental duration of ${duration} day(s).
+  return `You are a rental package assistant in India. Propose a complete production kit for a ${shootType} shoot with a budget of ₹${budget} and a rental duration of ${duration} day(s).
 
 Customer goal: ${goal}
 
 Recommendation:
 ${recommendation}
 
-Summarize why this package is ideal, include upsell suggestions, and keep the tone friendly and professional.`;
+Summarize why this package is ideal, include upsell suggestions, and keep the tone friendly and professional. Use Indian Rupees for all pricing.`;
 };
 
 async function generateChatResponse(context) {
@@ -35,11 +35,11 @@ async function generateChatResponse(context) {
 }
 
 function localResponse({ shootType, budget, duration, goal, recommendation }) {
-  return `Recommended ${shootType} package for ${duration} day(s) at $${budget}:
+  return `Recommended ${shootType} package for ${duration} day(s) at ₹${budget}:
 
 ${recommendation}
 
-This kit fits your goal of ${goal} by balancing reliability with flexibility. Add a second battery and a spare memory card for smoother shooting, and consider a light kit upgrade if you need more control over mood and color.`;
+This kit fits your goal of ${goal} by balancing reliability with flexibility. Add a second battery and a spare memory card for smoother shooting, and consider a light kit upgrade if you need more control over mood and color. All rental rates are in Indian Rupees.`;
 }
 
 module.exports = { generateChatResponse, buildMessagePrompt };

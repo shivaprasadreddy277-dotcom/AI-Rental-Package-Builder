@@ -27,14 +27,14 @@ const inventory = {
     { name: 'Heavy-Duty Studio Tripod', score: 9, tags: ['film', 'music', 'commercial'] }
   ],
   accessories: [
-    { name: 'Extra Battery Pack', price: 30, tags: ['all'] },
-    { name: 'Memory Card Bundle', price: 25, tags: ['all'] },
-    { name: 'Gaffer Tape & Clamps', price: 15, tags: ['all'] },
-    { name: 'Portable Audio Mixer', price: 40, tags: ['music', 'film'] }
+    { name: 'Extra Battery Pack', price: 2500, tags: ['all'] },
+    { name: 'Memory Card Bundle (256GB)', price: 2000, tags: ['all'] },
+    { name: 'Gaffer Tape & Clamps Kit', price: 1200, tags: ['all'] },
+    { name: 'Portable Audio Mixer', price: 3500, tags: ['music', 'film'] }
   ]
 };
 
-const baseBudgetLevels = [300, 600, 1000, 1600, 2200];
+const baseBudgetLevels = [25500, 51000, 85000, 136000, 187000]; // INR
 
 function chooseBest(items, type, shootType) {
   const candidates = items
@@ -44,11 +44,12 @@ function chooseBest(items, type, shootType) {
 }
 
 function estimateKitCost(budget) {
-  if (budget <= 400) return 240;
-  if (budget <= 800) return 450;
-  if (budget <= 1300) return 680;
-  if (budget <= 1900) return 940;
-  return 1200;
+  // INR pricing for camera rental kits
+  if (budget <= 34000) return 20400; // Budget kit
+  if (budget <= 68000) return 38250; // Mid-range kit
+  if (budget <= 110000) return 57800; // Premium kit
+  if (budget <= 161000) return 79900; // High-end kit
+  return 102000; // Luxury kit
 }
 
 function buildRecommendation({ shootType, budget, duration }) {
@@ -58,15 +59,15 @@ function buildRecommendation({ shootType, budget, duration }) {
   const mic = chooseBest(inventory.mics, 'mic', shootType);
   const tripod = chooseBest(inventory.tripods, 'tripod', shootType);
 
-  const packageCost = estimateKitCost(budget) + duration * 25;
+  const packageCost = estimateKitCost(budget) + duration * 2500; // ₹2500/day rental
   const accessories = inventory.accessories.slice(0, 2).map(a => a.name);
   const upsellItems = [];
-  if (budget >= 1200) {
+  if (budget >= 102000) {
     upsellItems.push('Portable Gimbal', 'ND Filter Set');
-  } else if (budget >= 700) {
-    upsellItems.push('Extra Battery Pack', 'Memory Card Bundle');
+  } else if (budget >= 59500) {
+    upsellItems.push('Extra Battery Pack', 'Memory Card Bundle (256GB)');
   } else {
-    upsellItems.push('Memory Card Bundle');
+    upsellItems.push('Memory Card Bundle (256GB)');
   }
 
   return {
@@ -110,7 +111,7 @@ function buildResponse(data) {
 }
 
 function buildPromptText({ shootType, budget, duration, recommendation }) {
-  return `Create a rental kit for a ${shootType} shoot on a $${budget} budget, ${duration} day rental.
+  return `Create a rental kit for a ${shootType} shoot on a ₹${budget} budget, ${duration} day rental.
 
 Core items: ${recommendation.items.camera}, ${recommendation.items.lens}, ${recommendation.items.lights}, ${recommendation.items.mic}, ${recommendation.items.tripod}.
 

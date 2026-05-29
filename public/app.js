@@ -36,14 +36,14 @@ const apiCall = async (endpoint) => {
   }
 
   const rec = data.recommendation;
-  responseArea.textContent = `Package recommendation for ${data.shootType} (${data.duration} day(s), $${data.budget} budget):\n\n` +
+  responseArea.textContent = `Package recommendation for ${data.shootType} (${data.duration} day(s), ₹${data.budget} budget):\n\n` +
     `Camera: ${rec.items.camera}\n` +
     `Lens: ${rec.items.lens}\n` +
     `Lights: ${rec.items.lights}\n` +
     `Mic: ${rec.items.mic}\n` +
     `Tripod: ${rec.items.tripod}\n` +
     `Accessories: ${rec.items.accessories.join(', ')}\n\n` +
-    `Estimated package cost: $${rec.packageCost}\n` +
+    `Estimated package cost: ₹${rec.packageCost}\n` +
     `Upsell suggestions: ${rec.upsellItems.join(', ')}\n\n` +
     `Summary: ${rec.summary}`;
 };
