@@ -1,8 +1,7 @@
-const { Configuration, OpenAIApi } = require('openai');
-const configuration = process.env.OPENAI_API_KEY
-  ? new Configuration({ apiKey: process.env.OPENAI_API_KEY })
+const OpenAI = require('openai');
+const openai = process.env.OPENAI_API_KEY
+  ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
   : null;
-const openai = configuration ? new OpenAIApi(configuration) : null;
 
 const buildMessagePrompt = ({ shootType, budget, duration, goal, recommendation }) => {
   return `You are a rental package assistant in India. Propose a complete production kit for a ${shootType} shoot with a budget of ₹${budget} and a rental duration of ${duration} day(s).
@@ -21,7 +20,7 @@ async function generateChatResponse(context) {
   }
 
   const prompt = buildMessagePrompt(context);
-  const completion = await openai.createChatCompletion({
+  const completion = await openai.chat.completions.create({
     model: 'gpt-4o-mini',
     messages: [
       { role: 'system', content: 'You are an AI assistant for camera rental package recommendations.' },
@@ -31,7 +30,7 @@ async function generateChatResponse(context) {
     temperature: 0.9
   });
 
-  return completion.data.choices?.[0]?.message?.content?.trim() || localResponse(context);
+  return completion.choices?.[0]?.message?.content?.trim() || localResponse(context);
 }
 
 function localResponse({ shootType, budget, duration, goal, recommendation }) {
