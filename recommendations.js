@@ -96,9 +96,14 @@ function normalizeShootType(shootType) {
 }
 
 function buildResponse(data) {
+  if (!data || typeof data !== 'object') {
+    throw new Error('buildResponse requires a non-null data object.');
+  }
   const shootType = normalizeShootType(data.shootType);
-  const budget = Number(data.budget) || 800;
-  const duration = Number(data.duration) || 1;
+  const parsedBudget = Number(data.budget);
+  const budget = !isNaN(parsedBudget) && parsedBudget > 0 ? parsedBudget : 800;
+  const parsedDuration = Number(data.duration);
+  const duration = !isNaN(parsedDuration) && parsedDuration >= 1 ? parsedDuration : 1;
   const recommendation = buildRecommendation({ shootType, budget, duration });
 
   return {
