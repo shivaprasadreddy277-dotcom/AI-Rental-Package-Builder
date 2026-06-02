@@ -13,18 +13,42 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.post('/api/recommend', (req, res) => {
   try {
+    if (!req.body || typeof req.body !== 'object') {
+      return res.status(400).json({ success: false, error: 'Request body must be a JSON object.' });
+    }
     const { shootType, budget, duration, goal } = req.body;
+    if (!shootType) {
+      return res.status(400).json({ success: false, error: 'Missing required field: shootType.' });
+    }
+    if (budget !== undefined && (isNaN(Number(budget)) || Number(budget) < 0)) {
+      return res.status(400).json({ success: false, error: 'Budget must be a non-negative number.' });
+    }
+    if (duration !== undefined && (isNaN(Number(duration)) || Number(duration) < 1)) {
+      return res.status(400).json({ success: false, error: 'Duration must be a positive number.' });
+    }
     const result = buildResponse({ shootType, budget, duration, goal });
     res.json({ success: true, data: result });
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ success: false, error: 'Recommendation engine failed.' });
+    console.error('POST /api/recommend error:', error);
+    res.status(500).json({ success: false, error: `Recommendation engine failed: ${error.message}` });
   }
 });
 
 app.post('/api/chat', async (req, res) => {
   try {
+    if (!req.body || typeof req.body !== 'object') {
+      return res.status(400).json({ success: false, error: 'Request body must be a JSON object.' });
+    }
     const { shootType, budget, duration, goal } = req.body;
+    if (!shootType) {
+      return res.status(400).json({ success: false, error: 'Missing required field: shootType.' });
+    }
+    if (budget !== undefined && (isNaN(Number(budget)) || Number(budget) < 0)) {
+      return res.status(400).json({ success: false, error: 'Budget must be a non-negative number.' });
+    }
+    if (duration !== undefined && (isNaN(Number(duration)) || Number(duration) < 1)) {
+      return res.status(400).json({ success: false, error: 'Duration must be a positive number.' });
+    }
     const result = buildResponse({ shootType, budget, duration, goal });
     const message = await generateChatResponse({
       shootType: result.shootType,
@@ -35,8 +59,8 @@ app.post('/api/chat', async (req, res) => {
     });
     res.json({ success: true, data: { ...result, chat: message } });
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ success: false, error: 'Chat response generation failed.' });
+    console.error('POST /api/chat error:', error);
+    res.status(500).json({ success: false, error: `Chat response generation failed: ${error.message}` });
   }
 });
 

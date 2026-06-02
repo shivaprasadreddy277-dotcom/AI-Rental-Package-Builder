@@ -7,8 +7,14 @@ const recommendBtn = document.getElementById('recommendBtn');
 const chatBtn = document.getElementById('chatBtn');
 
 const apiCall = async (endpoint) => {
+  const shootType = shootTypeInput.value.trim();
+  if (!shootType) {
+    responseArea.textContent = 'Please enter a shoot type before requesting a recommendation.';
+    return;
+  }
+
   const payload = {
-    shootType: shootTypeInput.value,
+    shootType,
     budget: budgetInput.value,
     duration: durationInput.value,
     goal: goalInput.value || 'Build a complete rental kit for the shoot.'
@@ -16,15 +22,28 @@ const apiCall = async (endpoint) => {
 
   responseArea.textContent = 'Generating recommendation...';
 
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
-  });
+  let response;
+  try {
+    response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+  } catch (err) {
+    responseArea.textContent = 'Network error: unable to reach the server. Please check your connection and try again.';
+    return;
+  }
 
-  const result = await response.json();
+  let result;
+  try {
+    result = await response.json();
+  } catch (err) {
+    responseArea.textContent = `Server returned an unexpected response (HTTP ${response.status}). Please try again later.`;
+    return;
+  }
+
   if (!result.success) {
-    responseArea.textContent = 'Sorry, something went wrong. Please try again.';
+    responseArea.textContent = result.error || 'Sorry, something went wrong. Please try again.';
     return;
   }
 
